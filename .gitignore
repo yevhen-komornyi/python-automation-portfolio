@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+above_average.csv
+posts_report.csv
