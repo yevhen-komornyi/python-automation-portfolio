@@ -10,6 +10,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `students_report` | Reads a CSV file, calculates the average grade and saves students above average to a new CSV |
 | `users_from_api` | Fetches users from a public REST API and prints their name, email and city |
 | `posts_report` | Combines data from two API endpoints, counts posts per user and exports a CSV report |
+| `books_scraper` | Scrapes book titles and prices from a demo bookstore website and saves them to CSV |
 
 ## Features
 
@@ -17,6 +18,7 @@ working with CSV files, calling web APIs, and generating reports.
 - HTTP requests with timeouts and error handling (`requests`)
 - Working with JSON and nested data structures
 - Clean, reusable functions
+- Web scraping with BeautifulSoup
 
 ## Requirements
 
