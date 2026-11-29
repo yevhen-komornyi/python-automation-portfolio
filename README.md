@@ -31,7 +31,7 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-cd 03_posts_report
+cd posts_report
 python posts_report.py
 ```
 
