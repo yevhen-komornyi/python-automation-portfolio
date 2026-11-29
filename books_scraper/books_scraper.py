@@ -1,9 +1,8 @@
 import csv
+import time
 
 import requests
 from bs4 import BeautifulSoup
-
-URL = "https://books.toscrape.com/"
 
 def fetch_url(url):
     try:
@@ -32,11 +31,19 @@ def parse_books(soup):
         })
     return rows
 
-soup = BeautifulSoup(fetch_url(URL).text, "html.parser")
-rows = parse_books(soup)
 
-if not rows:
-    print("No books found on the page")
-    exit()
+all_rows = []
 
-save_to_file(rows)
+for page in range(1, 51):
+    url = f"https://books.toscrape.com/catalogue/page-{page}.html"
+
+    soup = BeautifulSoup(fetch_url(url).text, "html.parser")
+    rows = parse_books(soup)
+    if not rows:
+        print("No books found on the page")
+        continue
+    all_rows.extend(rows)
+    print(f"Page {page}: {len(rows)} books")
+    time.sleep(1)
+
+save_to_file(all_rows)
