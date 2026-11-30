@@ -11,6 +11,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `users_from_api` | Fetches users from a public REST API and prints their name, email and city |
 | `posts_report` | Combines data from two API endpoints, counts posts per user and exports a CSV report |
 | `books_scraper` | Scrapes book titles and prices from a demo bookstore website and saves them to CSV |
+| `books_to_excel` | Scrapes books across several pages and exports them to a formatted Excel file |
 
 ## Features
 
@@ -19,6 +20,7 @@ working with CSV files, calling web APIs, and generating reports.
 - Working with JSON and nested data structures
 - Clean, reusable functions
 - Web scraping with BeautifulSoup
+- Excel export with formatting (`openpyxl`)
 
 ## Requirements
 
@@ -30,12 +32,14 @@ pip install -r requirements.txt
 
 ## Usage
 
+Each project lives in its own folder. For example:
+
 ```bash
 cd posts_report
 python posts_report.py
 ```
 
-The report will be saved as `posts_report.csv` in the same folder.
+Output files (CSV or Excel) are saved in the same folder.
 
 ## Author
 

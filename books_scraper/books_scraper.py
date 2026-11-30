@@ -40,7 +40,7 @@ for page in range(1, 51):
     soup = BeautifulSoup(fetch_url(url).text, "html.parser")
     rows = parse_books(soup)
     if not rows:
-        print("No books found on the page")
+        print(f"Page {page}: no books found, skipping")
         continue
     all_rows.extend(rows)
     print(f"Page {page}: {len(rows)} books")
