@@ -12,6 +12,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `posts_report` | Combines data from two API endpoints, counts posts per user and exports a CSV report |
 | `books_scraper` | Scrapes book titles and prices from a demo bookstore website and saves them to CSV |
 | `books_to_excel` | Scrapes books across several pages and exports them to a formatted Excel file |
+| `books_pandas` | Scrapes 1000 books, analyzes prices with pandas and exports a report to Excel |
 
 ## Features
 
@@ -21,6 +22,7 @@ working with CSV files, calling web APIs, and generating reports.
 - Clean, reusable functions
 - Web scraping with BeautifulSoup
 - Excel export with formatting (`openpyxl`)
+- Data analysis with pandas
 
 ## Requirements
 
