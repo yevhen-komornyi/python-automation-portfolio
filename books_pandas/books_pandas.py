@@ -46,6 +46,19 @@ if not all_rows:
 df = pd.DataFrame(all_rows)
 
 df['price'] = df['price'].str.replace('£', '', regex=False).astype(float)
+df['price_range'] = pd.cut(
+    df['price'],
+    bins=[0, 20, 40, float('inf')],
+    labels=['Under £20', '£20–£40', '£40 and above'],
+    right=False,
+)
+
+df_summary = (
+    df.groupby('price_range', observed=True)['price']
+    .agg(books='count', average_price='mean')
+    .round(2)
+    .reset_index()
+)
 
 print(f"Number of books {len(df)}")
 print(f"The average price of a book is around {df['price'].mean():.2f}")
@@ -56,5 +69,10 @@ print(f"The 5 most expensive books:\n{df.sort_values('price', ascending=False).h
 cheap_books = df[df['price'] < 20]
 print(f"Books cheaper than £20: {len(cheap_books)}")
 
-df.to_excel("books_report.xlsx", index=False)
+with pd.ExcelWriter('books_report.xlsx', engine="openpyxl") as writer:
+    df.to_excel(writer, sheet_name='Books', index=False)
+    df_summary.to_excel(writer, sheet_name='Summary', index=False)
+
 print("Report saved to books_report.xlsx")
+print(df_summary)
+print(f"Total books in summary: {df_summary['books'].sum()}")
