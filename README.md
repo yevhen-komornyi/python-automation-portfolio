@@ -14,6 +14,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `books_to_excel` | Scrapes books across several pages and exports them to a formatted Excel file |
 | `books_pandas` | Scrapes 1000 books, analyzes prices with pandas and exports a multi-sheet Excel report |
 | `books_sqlite` | Scrapes books, stores them in a SQLite database and queries the data with SQL |
+| `books_oop` | Scrapes books into Python objects, stores them in SQLite and queries them with SQL |
 
 ## Features
 
@@ -25,6 +26,7 @@ working with CSV files, calling web APIs, and generating reports.
 - Excel export with formatting (`openpyxl`)
 - Data analysis with pandas
 - SQL queries with SQLite
+- Object-oriented design (classes and methods)
 
 ## Requirements
 
