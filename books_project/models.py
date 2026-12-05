@@ -1,10 +1,29 @@
+# class Book:
+#     def __init__(self, title, price):
+#         self.title = title
+#         self.price = price
+
+
+#     def __str__(self):
+#         return f'{self.title} (£{self.price:.2f})'
+
+
+#     def __repr__(self):
+#         return f"Book(title={self.title!r}, price={self.price})"
+
+
+#     def __eq__(self, other):
+#         if not isinstance(other, Book):
+#             return NotImplemented
+#         return self.title == other.title and self.price == other.price
+
+from dataclasses import dataclass
+
+
+@dataclass
 class Book:
-    def __init__(self, title, price):
-        self.title = title
-        self.price = price
+    title: str
+    price: float
 
     def __str__(self):
-        return f'{self.title} (£{self.price:.2f})'
-
-    def __repr__(self):
-        return f"Book(title={self.title!r}, price={self.price})"
+        return f"{self.title} (£{self.price:.2f})"
