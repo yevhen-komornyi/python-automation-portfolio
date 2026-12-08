@@ -13,7 +13,7 @@ class BookRepository:
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS books (
                     id INTEGER PRIMARY KEY,
-                    title TEXT NOT NULL,
+                    title TEXT NOT NULL UNIQUE,
                     price REAL NOT NULL
                 )
             """)
@@ -21,15 +21,14 @@ class BookRepository:
         finally:
             conn.close()
 
-    def replace_all(self, books):
+    def save_books(self, books):
         conn = sqlite3.connect(self.db_path)
         try:
             cur = conn.cursor()
-            cur.execute('DELETE FROM books')
             rows = [(book.title, book.price) for book in books]
             cur.executemany(
-                "INSERT INTO books (title, price) VALUES (?, ?)",
-                rows,
+                "INSERT INTO books (title, price) VALUES (?, ?) ON CONFLICT (title) DO UPDATE SET price = excluded.price",
+                rows
             )
             conn.commit()
         finally:

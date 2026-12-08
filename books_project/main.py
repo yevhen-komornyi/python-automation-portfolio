@@ -22,7 +22,7 @@ if not all_books:
     exit()
 
 repo = BookRepository()
-repo.replace_all(all_books)
+repo.save_books(all_books)
 
 print(f'Number of books - {repo.count()}')
 print(f'Average book price - {repo.average_price():.2f}')
