@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import requests
+from urllib.parse import urljoin
 
 from models import Book
 
@@ -24,5 +25,17 @@ def parse_books(soup):
         books.append(Book(title, price))
     return books
 
+
 def get_soup(url):
     return BeautifulSoup(fetch_url(url).text, "html.parser")
+
+
+def parse_categories(soup, page_url):
+    category_links = soup.select("div.side_categories ul ul a[href]")
+    categories = []
+    for link in category_links:
+        categories.append({
+            "name": link.get_text(strip=True),
+            "url": urljoin(page_url, link["href"].strip()),
+        })
+    return categories

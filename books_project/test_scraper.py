@@ -1,6 +1,7 @@
 from bs4 import BeautifulSoup
 
-from scraper import parse_books
+from scraper import parse_books, parse_categories
+from urllib.parse import urljoin
 
 HTML = """
 <article class="product_pod">
@@ -41,3 +42,47 @@ def test_parse_books_returns_2_books_with_clean_price():
 def test_parse_books_returns_empty_list_when_no_books_on_page():
     soup = BeautifulSoup("<html><body><p>Nothing here</p></body></html>", "html.parser")
     assert parse_books(soup) == []
+
+
+CATEGORIES_HTML = """
+<div class="side_categories">
+  <ul class="nav nav-list">
+    <li>
+      <a href="category/books_1/index.html">Books</a>
+      <ul>
+        <li><a href="category/books/travel_2/index.html">
+            Travel
+        </a></li>
+        <li><a href="category/books/mystery_3/index.html">Mystery</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+"""
+
+PAGE_URL = "https://books.toscrape.com/catalogue/page-1.html"
+
+
+def test_parse_categories_skips_root_books_link():
+    soup = BeautifulSoup(CATEGORIES_HTML, "html.parser")
+    categories = parse_categories(soup, PAGE_URL)
+    assert len(categories) == 2
+
+
+def test_categories_names():
+    soup = BeautifulSoup(CATEGORIES_HTML, "html.parser")
+    categories = parse_categories(soup, PAGE_URL)
+    assert [c["name"] for c in categories] == ["Travel", "Mystery"]
+
+
+def test_categories_href():
+    soup = BeautifulSoup(CATEGORIES_HTML, "html.parser")
+    categories = parse_categories(soup, PAGE_URL)
+    assert [c["url"] for c in categories] == [
+        "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+        "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+    ]
+
+
+def test_parse_categories_returns_empty_list_when_no_categories_block():
+    assert parse_categories(BeautifulSoup("<html></html>", "html.parser"), PAGE_URL) == []
