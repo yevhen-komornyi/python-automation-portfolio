@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import requests
+import time
 
 from urllib.parse import urljoin
 
@@ -40,3 +41,22 @@ def parse_categories(soup, page_url):
             "url": urljoin(page_url, link["href"].strip()),
         })
     return categories
+
+
+def find_next_page(soup, current_url):
+    next_link = soup.select_one("li.next a[href]")
+    if next_link is None:
+        return None
+    return urljoin(current_url, next_link["href"])
+
+
+def scrape_category(name, url):
+    books = []
+    while url:
+        soup = get_soup(url)
+        books.extend(parse_books(soup, category=name))
+        next_link = soup.select_one("li.next a")
+        url = find_next_page(soup, url)
+        if url:
+            time.sleep(1)
+    return books

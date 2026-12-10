@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 
-from scraper import parse_books, parse_categories
+from scraper import parse_books, parse_categories, find_next_page
 from urllib.parse import urljoin
 
 HTML = """
@@ -98,3 +98,17 @@ def test_parse_books_category_is_none_by_default():
     soup = BeautifulSoup(HTML, "html.parser")
     books = parse_books(soup)
     assert books[0].category is None
+
+
+CURRENT_URL = 'https://books.toscrape.com/catalogue/category/books/travel_2/index.html'
+
+def test_find_next_page_returns_full_url():
+    html = '<li class="next"><a href="page-2.html">next</a></li>'
+    soup = BeautifulSoup(html, "html.parser")
+    result = find_next_page(soup, CURRENT_URL)
+    assert result == 'https://books.toscrape.com/catalogue/category/books/travel_2/page-2.html'
+
+
+def test_find_next_page_returns_none_when_no_next_link():
+    soup = BeautifulSoup("<html><body><p>Last page</p></body></html>", "html.parser")
+    assert find_next_page(soup, CURRENT_URL) is None
