@@ -86,3 +86,15 @@ def test_categories_href():
 
 def test_parse_categories_returns_empty_list_when_no_categories_block():
     assert parse_categories(BeautifulSoup("<html></html>", "html.parser"), PAGE_URL) == []
+
+
+def test_parse_books_assigns_category():
+    soup = BeautifulSoup(HTML, "html.parser")
+    books = parse_books(soup, category="Travel")
+    assert books[0].category == "Travel"
+
+
+def test_parse_books_category_is_none_by_default():
+    soup = BeautifulSoup(HTML, "html.parser")
+    books = parse_books(soup)
+    assert books[0].category is None

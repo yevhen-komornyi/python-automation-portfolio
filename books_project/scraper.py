@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import requests
+
 from urllib.parse import urljoin
 
 from models import Book
@@ -16,13 +17,13 @@ def fetch_url(url):
     return response
 
 
-def parse_books(soup):
+def parse_books(soup, category = None):
     books = []
     for article in soup.find_all("article", class_="product_pod"):
         title = article.h3.a["title"]
         price_text = article.find("p", class_="price_color").text
         price = float(price_text.replace('£', '').strip())
-        books.append(Book(title, price))
+        books.append(Book(title, price, category))
     return books
 
 
