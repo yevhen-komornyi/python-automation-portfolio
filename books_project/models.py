@@ -24,6 +24,7 @@ from dataclasses import dataclass
 class Book:
     title: str
     price: float
+    category: str | None = None
 
     def __str__(self):
         return f"{self.title} (£{self.price:.2f})"
