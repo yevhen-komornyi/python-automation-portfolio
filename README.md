@@ -51,10 +51,6 @@ python posts_report.py
 
 Output files (CSV or Excel) are saved in the same folder.
 
-## Known limitations
-
-- `books_project`: books are identified by title, so two different books with the same title overwrite each other (999 of 1000 books are stored). A more reliable key would be the book page URL.
-
 ## Author
 
 Yevhen Komornyi · Python automation and scripting

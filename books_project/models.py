@@ -24,6 +24,7 @@ from dataclasses import dataclass
 class Book:
     title: str
     price: float
+    url: str
     category: str | None = None
 
     def __str__(self):

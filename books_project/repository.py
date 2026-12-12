@@ -24,9 +24,10 @@ class BookRepository:
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS books (
                     id INTEGER PRIMARY KEY,
-                    title TEXT NOT NULL UNIQUE,
+                    title TEXT NOT NULL,
                     price REAL NOT NULL,
                     category_id INTEGER,
+                    url TEXT NOT NULL UNIQUE,
                     FOREIGN KEY (category_id) REFERENCES categories (id)
                 )
             """)
@@ -53,13 +54,14 @@ class BookRepository:
                     category_id = cur.fetchone()[0]
                 
                 cur.execute("""
-                    INSERT INTO books (title, price, category_id) 
-                    VALUES (?, ?, ?) 
-                    ON CONFLICT (title) DO UPDATE SET 
-                        price = excluded.price, 
+                    INSERT INTO books (title, price, url, category_id)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT (url) DO UPDATE SET
+                        title = excluded.title,
+                        price = excluded.price,
                         category_id = excluded.category_id
                 """,
-                (book.title, book.price, category_id),
+                (book.title, book.price, book.url, category_id),
                 )
             conn.commit()
         finally:
@@ -88,7 +90,7 @@ class BookRepository:
         try:
             cur = conn.cursor()
             cur.execute("""
-                SELECT books.title, books.price, categories.name
+                SELECT books.title, books.price, books.url, categories.name
                 FROM books 
                 LEFT JOIN categories ON books.category_id = categories.id
                 ORDER BY books.price DESC 
@@ -96,7 +98,7 @@ class BookRepository:
             """,
             (n,),
             )
-            return [Book(title, price, category) for title, price, category in cur.fetchall()]
+            return [Book(title, price, url, category) for title, price, url, category in cur.fetchall()]
         finally:
             conn.close()
 
@@ -105,7 +107,7 @@ class BookRepository:
         try:
             cur = conn.cursor()
             cur.execute("""
-                SELECT books.title, books.price, categories.name 
+                SELECT books.title, books.price, books.url, categories.name 
                 FROM books 
                 LEFT JOIN categories ON books.category_id = categories.id
                 WHERE books.price < ? 
@@ -113,7 +115,7 @@ class BookRepository:
             """,
             (limit,),
             )
-            return [Book(title, price, category) for title, price, category in cur.fetchall()]
+            return [Book(title, price, url, category) for title, price, url, category in cur.fetchall()]
         finally:
             conn.close()
 

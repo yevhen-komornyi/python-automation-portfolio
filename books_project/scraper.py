@@ -18,13 +18,15 @@ def fetch_url(url):
     return response
 
 
-def parse_books(soup, category = None):
+def parse_books(soup, page_url, category = None):
     books = []
     for article in soup.find_all("article", class_="product_pod"):
+        href = article.h3.a["href"]
         title = article.h3.a["title"]
         price_text = article.find("p", class_="price_color").text
         price = float(price_text.replace('£', '').strip())
-        books.append(Book(title, price, category))
+        url = urljoin(page_url, href)
+        books.append(Book(title, price, url, category))
     return books
 
 
@@ -54,7 +56,7 @@ def scrape_category(name, url):
     books = []
     while url:
         soup = get_soup(url)
-        books.extend(parse_books(soup, category=name))
+        books.extend(parse_books(soup, url, category=name))
         url = find_next_page(soup, url)
         if url:
             time.sleep(1)
