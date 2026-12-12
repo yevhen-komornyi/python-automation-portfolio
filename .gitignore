@@ -8,6 +8,5 @@ books.csv
 .vscode/
 books.xlsx
 books_report.xlsx
-books.db
-test.db
+*.db
 .pytest_cache
