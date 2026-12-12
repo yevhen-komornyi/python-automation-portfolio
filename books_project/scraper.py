@@ -55,8 +55,20 @@ def scrape_category(name, url):
     while url:
         soup = get_soup(url)
         books.extend(parse_books(soup, category=name))
-        next_link = soup.select_one("li.next a")
         url = find_next_page(soup, url)
         if url:
             time.sleep(1)
     return books
+
+
+# if __name__ == "__main__":
+#     # travel = scrape_category(
+#     #     "Travel",
+#     #     "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+#     # )
+#     # print(len(travel), travel[0])
+#     default = scrape_category(
+#         "Default",
+#         "https://books.toscrape.com/catalogue/category/books/default_15/index.html",
+#     )
+#     print(len(default))
