@@ -15,7 +15,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `books_pandas` | Scrapes 1000 books, analyzes prices with pandas and exports a multi-sheet Excel report |
 | `books_sqlite` | Scrapes books, stores them in a SQLite database and queries the data with SQL |
 | `books_oop` | Scrapes books into Python objects, stores them in SQLite and queries them with SQL |
-| `books_project` | Modular OOP project: scraper, Book model and SQLite repository class |
+| `books_project` | Modular OOP project: scrapes books by category, stores them in SQLite (upsert, foreign keys), reports statistics per category, covered by pytest tests |
 
 ## Features
 
@@ -29,6 +29,8 @@ working with CSV files, calling web APIs, and generating reports.
 - SQL queries with SQLite
 - Object-oriented design (classes and methods)
 - Modular code structure (models, scraper, repository)
+- SQL with SQLite: foreign keys, JOIN, GROUP BY
+- Multi-page scraping with category navigation
 
 ## Requirements
 
@@ -48,6 +50,10 @@ python posts_report.py
 ```
 
 Output files (CSV or Excel) are saved in the same folder.
+
+## Known limitations
+
+- `books_project`: books are identified by title, so two different books with the same title overwrite each other (999 of 1000 books are stored). A more reliable key would be the book page URL.
 
 ## Author
 
