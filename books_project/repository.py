@@ -135,4 +135,40 @@ class BookRepository:
             return result
         finally:
             conn.close()
-        
+
+
+    def category_exists(self, name):
+        conn = self._connect()
+        try:
+            cur = conn.cursor()
+            clean_name = name.strip().lower()
+            cur.execute("""
+                SELECT 1
+                FROM categories
+                WHERE LOWER(categories.name) = ?
+                LIMIT 1
+            """, 
+            (clean_name,)
+            )
+            result = cur.fetchone()
+            return result is not None
+        finally:
+            conn.close()
+
+    def books_in_category(self, name):
+        conn = self._connect()
+        try:
+            cur = conn.cursor()
+            clean_name = name.strip().lower()
+            cur.execute("""
+                SELECT books.title, books.price, books.url, categories.name
+                FROM books
+                JOIN categories ON books.category_id = categories.id
+                WHERE LOWER(categories.name) = ?
+                ORDER BY books.price DESC, books.title
+            """,
+            (clean_name,)
+            )
+            return [Book(title, price, url, category) for title, price, url, category in cur.fetchall()]
+        finally:
+            conn.close()

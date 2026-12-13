@@ -143,3 +143,51 @@ def test_same_url_updates_title_and_price(tmp_path):
     repo.save_books([make_book("New", 99.0, url="https://example.com/x")])
     assert repo.count() == 1
     assert repo.top_expensive(n=1) == [make_book("New", 99.0, url="https://example.com/x")]
+
+
+def test_category_exist_returns_correct_value(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    repo.save_books([make_book("Old", 10.0, url="https://example.com/x", category="Travel")])
+    assert repo.category_exists("travel")
+    assert repo.category_exists("  trAvel  ")
+    assert repo.category_exists("Travel  ")
+    assert repo.category_exists("   TRAVEL")
+    assert repo.category_exists("Rravel") is False
+
+expected = [make_book("A", 12.5, url="https://example.com/a", category="Travel"),
+        make_book("B", 14.5, url="https://example.com/b", category="Travel"),
+        make_book("C", 11.5, url="https://example.com/c", category="Mystery"),
+        make_book("D", 17.5, url="https://example.com/d", category="Classics"),
+        make_book("E", 34.5, url="https://example.com/e", category="Fiction")]
+
+def test_books_in_category_returns_books_sorted_by_price_desc(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    repo.save_books(expected)
+
+    assert repo.books_in_category("Travel") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
+
+
+def test_books_in_category_ignores_case_and_spaces(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    repo.save_books(expected)
+
+    assert repo.books_in_category("  tRavel") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
+    assert repo.books_in_category("Travel  ") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
+    assert repo.books_in_category("  TRAVEL  ") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
+    
+
+def test_books_in_category_returns_empty_list_for_unknown_category(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    repo.save_books(expected)
+
+    assert repo.books_in_category("Rravel") == []
+
+
+def test_category_exists_even_when_it_has_no_books(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    repo.save_books([make_book("A", 12.5, url="https://example.com/a", category="Fiction")])
+    repo.save_books([make_book("A", 12.5, url="https://example.com/a", category="Science")])
+    assert repo.category_exists("Fiction")
+    assert repo.books_in_category("Fiction") == []
+    assert repo.books_in_category("Science") == [make_book("A", 12.5, url="https://example.com/a", category="Science")]
+    assert repo.count() == 1
