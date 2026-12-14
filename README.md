@@ -15,7 +15,7 @@ working with CSV files, calling web APIs, and generating reports.
 | `books_pandas` | Scrapes 1000 books, analyzes prices with pandas and exports a multi-sheet Excel report |
 | `books_sqlite` | Scrapes books, stores them in a SQLite database and queries the data with SQL |
 | `books_oop` | Scrapes books into Python objects, stores them in SQLite and queries them with SQL |
-| `books_project` | Modular OOP project: scrapes books by category, stores them in SQLite (upsert, foreign keys), reports statistics per category, covered by pytest tests |
+| `books_project` | Modular OOP project: scrapes 1000 books by category, stores them in SQLite (foreign keys, upsert), exposes the data through a FastAPI REST API, covered by 56 pytest tests |
 
 ## Features
 
@@ -31,6 +31,8 @@ working with CSV files, calling web APIs, and generating reports.
 - Modular code structure (models, scraper, repository)
 - SQL with SQLite: foreign keys, JOIN, GROUP BY
 - Multi-page scraping with category navigation
+- REST API with FastAPI (path and query parameters, validation, 404 errors)
+- Dependency injection with `Depends` and API tests with `TestClient`
 
 ## Requirements
 
@@ -50,6 +52,32 @@ python posts_report.py
 ```
 
 Output files (CSV or Excel) are saved in the same folder.
+
+## Books API
+
+The `books_project` folder contains a REST API on top of the scraped data.
+
+```bash
+cd books_project
+python main.py          # scrape books and fill books.db (takes a few minutes)
+fastapi dev api.py      # start the API
+```
+
+Interactive documentation: http://127.0.0.1:8000/docs
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /stats` | Number of books and average price |
+| `GET /books/top?n=5` | The most expensive books (`n` from 1 to 50) |
+| `GET /categories` | Books count and average price per category |
+| `GET /categories/{name}/books` | Books of one category (404 if it does not exist) |
+
+Run the tests:
+
+```bash
+cd books_project
+pytest
+```
 
 ## Author
 
