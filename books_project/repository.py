@@ -128,7 +128,7 @@ class BookRepository:
                 FROM books 
                 JOIN categories ON books.category_id = categories.id
                 GROUP BY categories.name
-                ORDER BY avg_price DESC;
+                ORDER BY avg_price DESC, categories.name
             """
             )
             result = cur.fetchall()

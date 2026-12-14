@@ -14,7 +14,7 @@ def repo(tmp_path):
         Book("B", 40.0, url="https://example.com/book-b", category="Travel"),
         Book("C", 35.0, url="https://example.com/book-c", category="Science"),
         Book("D", 10.0, url="https://example.com/book-d", category="Novel")
-    ])     # те же четыре книги
+    ])
     return repo
 
 
@@ -96,3 +96,25 @@ def test_books_top_default_value(client):
         {"title":"A","price":20.0,"url":"https://example.com/book-a","category":"Travel"},
         {"title":"D","price":10.0,"url":"https://example.com/book-d","category":"Novel"}
     ]
+
+
+def test_books_top_above_limit(client):
+    response = client.get("/books/top?n=51")
+    assert response.status_code == 422
+
+
+def test_books_top_limit(client):
+    response = client.get("/books/top?n=50")
+    assert response.status_code == 200
+
+
+def test_ping(client):
+    response = client.get("/ping")
+    assert response.status_code == 200
+    assert response.json() == {"status":"ok"}
+
+
+def test_main_address(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json()["message"] == "I am running"

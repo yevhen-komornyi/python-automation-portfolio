@@ -154,7 +154,7 @@ def test_category_exist_returns_correct_value(tmp_path):
     assert repo.category_exists("   TRAVEL")
     assert repo.category_exists("Rravel") is False
 
-expected = [make_book("A", 12.5, url="https://example.com/a", category="Travel"),
+BOOKS = [make_book("A", 12.5, url="https://example.com/a", category="Travel"),
         make_book("B", 14.5, url="https://example.com/b", category="Travel"),
         make_book("C", 11.5, url="https://example.com/c", category="Mystery"),
         make_book("D", 17.5, url="https://example.com/d", category="Classics"),
@@ -162,14 +162,14 @@ expected = [make_book("A", 12.5, url="https://example.com/a", category="Travel")
 
 def test_books_in_category_returns_books_sorted_by_price_desc(tmp_path):
     repo = BookRepository(str(tmp_path / "test.db"))
-    repo.save_books(expected)
+    repo.save_books(BOOKS)
 
     assert repo.books_in_category("Travel") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
 
 
 def test_books_in_category_ignores_case_and_spaces(tmp_path):
     repo = BookRepository(str(tmp_path / "test.db"))
-    repo.save_books(expected)
+    repo.save_books(BOOKS)
 
     assert repo.books_in_category("  tRavel") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
     assert repo.books_in_category("Travel  ") == [make_book("B", 14.5, url="https://example.com/b", category="Travel"), make_book("A", 12.5, url="https://example.com/a", category="Travel")]
@@ -178,7 +178,7 @@ def test_books_in_category_ignores_case_and_spaces(tmp_path):
 
 def test_books_in_category_returns_empty_list_for_unknown_category(tmp_path):
     repo = BookRepository(str(tmp_path / "test.db"))
-    repo.save_books(expected)
+    repo.save_books(BOOKS)
 
     assert repo.books_in_category("Rravel") == []
 
@@ -191,3 +191,17 @@ def test_category_exists_even_when_it_has_no_books(tmp_path):
     assert repo.books_in_category("Fiction") == []
     assert repo.books_in_category("Science") == [make_book("A", 12.5, url="https://example.com/a", category="Science")]
     assert repo.count() == 1
+
+
+def test_books_per_category_sorts_ties_by_name(tmp_path):
+    repo = BookRepository(str(tmp_path / "test.db"))
+    books = [
+    make_book("C", 20.0, "Science"),
+    make_book("D", 10.0, "Science"),
+    make_book("A", 10.0, "Fiction"),
+    make_book("B", 20.0, "Fiction"),
+    ]
+    repo.save_books(books)
+    stats = repo.books_per_category()
+    assert len(stats) == 2
+    assert stats == [("Fiction", 2, 15.0), ("Science", 2, 15.0)]
